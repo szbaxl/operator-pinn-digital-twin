@@ -1,0 +1,10 @@
+{
+  "binary_sha256": {
+    "artifacts/inverse_pinn.pt": "44892e416c9d16e0d4acb260aee656ae0ebfc363dc047b00a3b21945448b2b87",
+    "artifacts/operator.pt": "6a6a14d1bbc80384c7792333f0db1f642e0a72a362a4db4ff674cae06dd3f86b",
+    "results/design.npz": "31f683c0d226ced11ce39a5734c5e431fba600b87341ce18e05bfdb393f7f6d9",
+    "results/fields.npz": "0a0ed957df9d9613257e9c76083a45be5d0d8e729a2b131835d4daab9a247611",
+    "results/posterior.npz": "d807426e2dd1c2d44bbbd046c33cfa19abaaaa2a1eb316333e621c33f1b3d5e9",
+    "results/training_data.npz": "e872dfe76458ae0a6b971c681b0ad8f8b92bea7a469654ca0dffb69849a9b44f"
+  }
+}

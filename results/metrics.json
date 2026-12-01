@@ -1,0 +1,200 @@
+{
+  "configuration": {
+    "output": "outputs/benchmark",
+    "train": 96,
+    "shared_steps": 1500,
+    "steps": 2000,
+    "pinn_steps": 3000,
+    "posterior_grid": 41,
+    "seed": 42
+  },
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.12.0+cpu",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1"
+  },
+  "parameters": 14209,
+  "training_seconds": {
+    "shared": 2.7670134999789298,
+    "data_only_continuation": 3.7212847000919282,
+    "physics_continuation": 11.59972210007254
+  },
+  "operator": {
+    "test": {
+      "data_only": {
+        "relative_l2_mean": 0.02598036582122745,
+        "relative_l2_p90": 0.03889046036855622,
+        "absolute_rmse": 0.013354276657476306,
+        "pde_residual_rms": 0.13940247970438885
+      },
+      "physics_informed": {
+        "relative_l2_mean": 0.02462330795719335,
+        "relative_l2_p90": 0.03747057923823956,
+        "absolute_rmse": 0.012757914847057739,
+        "pde_residual_rms": 0.09963427961584395
+      }
+    },
+    "ood": {
+      "data_only": {
+        "relative_l2_mean": 0.045587187714374165,
+        "relative_l2_p90": 0.06041359752495061,
+        "absolute_rmse": 0.030055999981261416,
+        "pde_residual_rms": 0.17700409986575336
+      },
+      "physics_informed": {
+        "relative_l2_mean": 0.046168859120602236,
+        "relative_l2_p90": 0.06262574334285034,
+        "absolute_rmse": 0.030039135120953016,
+        "pde_residual_rms": 0.16967885956974324
+      }
+    }
+  },
+  "reference_refinement_relative_l2": 6.65451622084152e-05,
+  "single_case_timing_ms": {
+    "operator_forward": 0.908576666067044,
+    "numerical_solver": 11.224320018664002,
+    "includes_training_or_inverse": false
+  },
+  "inverse_pinn": {
+    "estimated_parameters": [
+      0.06992201507091522,
+      1.808692455291748
+    ],
+    "true_parameters": [
+      0.07,
+      1.8
+    ],
+    "relative_parameter_errors": [
+      0.0011140704154969211,
+      0.00482914182874889
+    ],
+    "sparse_observations": 20,
+    "final_history": {
+      "step": 3000,
+      "data_mse": 2.7959002181887627e-05,
+      "residual_mse": 0.0019294362282380462,
+      "parameters": [
+        0.06992201507091522,
+        1.808692455291748
+      ]
+    }
+  },
+  "bayesian_inverse": {
+    "noise_std": 0.01,
+    "validation_discrepancy_rms": 0.014590872926224015,
+    "raw_surrogate": {
+      "mean": [
+        0.08502820247797999,
+        1.6286658406387742
+      ],
+      "interval_95": [
+        [
+          0.06448012357796645,
+          0.10052176289928606
+        ],
+        [
+          1.2989767947886133,
+          1.9232085297179373
+        ]
+      ],
+      "map": [
+        0.08249999999999999,
+        1.6750000000000003
+      ]
+    },
+    "inflated_likelihood": {
+      "mean": [
+        0.08313917451284449,
+        1.659761746364468
+      ],
+      "interval_95": [
+        [
+          0.04795813851583269,
+          0.1110197360873338
+        ],
+        [
+          1.111777325666547,
+          2.1949031602773132
+        ]
+      ],
+      "map": [
+        0.08249999999999999,
+        1.6750000000000003
+      ]
+    },
+    "numerical_reference": {
+      "mean": [
+        0.07565631156904544,
+        1.7250225180642742
+      ],
+      "interval_95": [
+        [
+          0.06295392212892484,
+          0.08558029778084623
+        ],
+        [
+          1.4765851501982548,
+          1.9015056532970327
+        ]
+      ],
+      "map": [
+        0.075,
+        1.7300000000000002
+      ]
+    },
+    "anchor_corrected": {
+      "mean": [
+        0.07565401455040449,
+        1.7250667022976867
+      ],
+      "interval_95": [
+        [
+          0.06287823478584033,
+          0.08556822533363265
+        ],
+        [
+          1.476956516643164,
+          1.9027739903802676
+        ]
+      ],
+      "map": [
+        0.075,
+        1.7300000000000002
+      ]
+    },
+    "anchor_correction": {
+      "anchor_solver_calls": 81,
+      "anchor_selection": "Fixed uniform parameter grid, independent of measurements and posterior values",
+      "non_anchor_observation_prediction_rmse": 0.0006954316761610897
+    },
+    "total_variation_raw_vs_reference": 0.7906852245930265,
+    "total_variation_inflated_vs_reference": 0.7417414824424312,
+    "total_variation_anchor_corrected_vs_reference": 0.0015787568986640184,
+    "coarse_vs_fine_reference_mean_shift": [
+      0.0001903231782068998,
+      -0.005919828865932786
+    ],
+    "grid_size": 41,
+    "reference_solver_calls": 1681,
+    "true_parameters": [
+      0.07,
+      1.8
+    ]
+  },
+  "inverse_design": {
+    "source_coefficients": [
+      2.123612958027915,
+      0.2839683239024828,
+      -0.19722468662526546
+    ],
+    "optimizer_success": true,
+    "optimizer_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+    "objective_evaluations": 18,
+    "surrogate_target_rmse": 0.010164983108376805,
+    "numerical_replay_target_rmse": 0.008489768049766429,
+    "initial_numerical_target_rmse": 0.18039543612722192
+  },
+  "training_data_sha256": "e872dfe76458ae0a6b971c681b0ad8f8b92bea7a469654ca0dffb69849a9b44f",
+  "total_seconds": 57.06670889991801
+}
