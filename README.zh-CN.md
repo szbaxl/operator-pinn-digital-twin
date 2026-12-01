@@ -13,6 +13,7 @@
 - **物理约束算子学习**：在数据监督之外，加入自动微分得到的 PDE 残差；与相同初始权重、相同后续训练步数的数据驱动模型比较。
 - **反问题 PINN**：仅使用 20 个带噪声的时空观测点，同时学习场和两个未知物理参数。
 - **贝叶斯反演与偏差校正**：计算扩散系数和反应系数的二维后验；用 81 个预先选定的数值求解点校正代理偏差，再与完整数值参考后验比较。校正拟合不使用其余参考点。
+- **条件生成后验模型**：已训练 Conditional RealNVP，根据 20 个带噪观测、已知源函数和噪声水平，直接把高斯随机噪声变成 `(D,k)` 参数后验样本。包含数值后验对照、128 个留出仿真条件下的覆盖率诊断和独立 PDE 回代。
 - **可微逆向设计**：优化源函数，使目标传感器响应匹配指定轨迹；把设计结果回代更细网格的数值求解器验证。
 
 这里实现的是受 PINO 思路启发的物理约束 DeepONet，并不是原始 FNO-PINO 的复刻。DeepONet 学习一族方程的解算子；PINN 处理单个观测条件下的参数反演，两者的任务有明确区别。
@@ -26,6 +27,12 @@ python -m opentwin.experiment --output outputs/benchmark
 ```
 
 完整安装和推理命令见 [英文说明](README.md) 与[复现指南](docs/reproduce.md)。[实验报告](results/benchmark.md)保留了实际结果和局限，不只展示最好看的指标。
+
+条件生成部分的[方法与接口说明](docs/conditional-generation.md)、[实测结果](results/conditional-generation.md)和权重也已上传。它是实际训练的条件密度模型，生成新样本时不需要计算后验网格；目前固定观测位置，尚未实现条件扩散模型或任意观测布局。
+
+```bash
+python -m opentwin.sample_posterior --observations results/posterior.npz --source 2.1 0.15 -0.12 --sigma 0.01 --samples 10000 --output outputs/generated_posterior.npz
+```
 
 ## 研究边界
 

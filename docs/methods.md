@@ -48,4 +48,6 @@ Known `D,k` are fixed while L-BFGS-B optimizes three bounded source coefficients
 
 ## Metrics and timing
 
+The separately implemented conditional normalizing-flow estimator is described in [conditional-generation.md](conditional-generation.md). It learns a direct posterior density from independent simulator pairs, while the quadrature and anchor methods above remain explicit numerical/surrogate likelihood methods.
+
 Relative field L2 error is computed per case and then averaged. Absolute RMSE pools all test field values. PDE residual RMS uses fresh continuous query points. Single-case latency compares a warmed operator producing the same 65×41 output grid against the numerical solver, without batching; it excludes loading, training, posterior inference and design. No complete digital-twin acceleration claim follows from a forward-only ratio.

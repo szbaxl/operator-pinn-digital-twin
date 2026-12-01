@@ -70,6 +70,20 @@ python -m opentwin.predict --checkpoint artifacts/operator.pt --parameters 0.07 
 
 The `.npz` contains `x`, `t`, `u[time,space]` and `parameters`. The prediction command does not call the numerical solver. It reports whether parameters lie inside the training bounds; extrapolation can be evaluated but is not certified.
 
+## Conditional generative model
+
+The separately trained posterior generator is documented in [conditional-generation.md](conditional-generation.md). Reproduce its complete simulator/training/evaluation run with:
+
+```bash
+python -m opentwin.train_posterior --output outputs/conditional
+```
+
+Use the ready-to-load generator without retraining:
+
+```bash
+python -m opentwin.sample_posterior --observations results/posterior.npz --source 2.1 0.15 -0.12 --sigma 0.01 --samples 10000 --output outputs/generated_posterior.npz
+```
+
 ## Tests
 
 Tests cover the analytic linear limit, second-order spatial convergence, exact initial/boundary values, nonlinear solver observation consistency, declared source bounds, disjoint OOD diffusivity range, a manufactured autograd PDE residual, operator parameter sensitivities against finite differences, paired/shared forward consistency and posterior quadrature normalization. CI runs these invariants on CPU; it does not silently retrain the entire experiment.

@@ -1,5 +1,7 @@
 # Measured benchmark
 
+The subsequent trained conditional generative model has its own [measured report](conditional-generation.md), with direct posterior sampling, held-out coverage diagnostics and an independent numerical comparison. The operator/PINN study below is retained unchanged as the original experiment.
+
 This report describes a completed local CPU run, not illustrative output. Exact configuration, package versions, seed, training timings and data hash are in [metrics.json](metrics.json). Numeric fields, posterior masses, design responses and optimizer histories are included alongside this report.
 
 96 training cases; 12 validation, 24 test and 24 OOD cases. All data is synthetic and dimensionless. Seed 42. The learned operator contains **14,209 parameters**. Training labels use a 33×21 grid; evaluation uses a 65×41 grid. Both operator continuations receive 2,000 optimizer steps from the same 1,500-step initialization.

@@ -1,0 +1,89 @@
+{
+  "training_seconds": 50.38724019995425,
+  "best_validation_nll": -4.790256977081299,
+  "best_step": 7300,
+  "parameters": 125196,
+  "main_sampling_seconds": 0.025619399966672063,
+  "main": {
+    "mean": [
+      0.07613765448331833,
+      1.7174663543701172
+    ],
+    "interval_95": [
+      [
+        0.06460458673536777,
+        0.08821149133145809
+      ],
+      [
+        1.49367413520813,
+        1.9429035484790802
+      ]
+    ],
+    "reference_mean": [
+      0.07565631156904544,
+      1.7250225180642742
+    ],
+    "absolute_mean_error": [
+      0.0004813429142728892,
+      0.007556163694157014
+    ],
+    "total_variation_on_reference_grid": 0.05477131871561416,
+    "flow_density_integral_on_reference_grid": 1.0000792198381931,
+    "reference_grid_size": 41
+  },
+  "calibration": {
+    "cases": 128,
+    "samples_per_case": 1024,
+    "known_noise_range": [
+      0.01,
+      0.03
+    ],
+    "coverage_0.5": [
+      0.546875,
+      0.5390625
+    ],
+    "coverage_0.8": [
+      0.8046875,
+      0.8359375
+    ],
+    "coverage_0.9": [
+      0.8984375,
+      0.9453125
+    ],
+    "coverage_0.95": [
+      0.9296875,
+      0.96875
+    ],
+    "rank_mean": [
+      0.5371627807617188,
+      0.45862579345703125
+    ],
+    "posterior_mean_rmse": [
+      0.009678272530436516,
+      0.25712987780570984
+    ]
+  },
+  "posterior_predictive_mean_rmse": 0.008367341312367339,
+  "posterior_predictive_solver_calls": 64,
+  "configuration": {
+    "train": 6000,
+    "validation": 600,
+    "calibration": 128,
+    "steps": 8000,
+    "samples": 10000,
+    "seed": 20261202,
+    "reference": "results/posterior.npz",
+    "source": [
+      2.1,
+      0.15,
+      -0.12
+    ],
+    "sigma": 0.01,
+    "output": "outputs/conditional"
+  },
+  "torch": "2.12.0+cpu",
+  "simulation_generation_seconds": 70.54552490008064,
+  "simulation_solver_calls": 6728,
+  "simulator": "65-node numerical PDE, fixed 20-sensor geometry, independent known source/noise",
+  "simulations_sha256": "d6f3d07ffc388ccaa9f324ddf719b1518e46ea61115d0635ef2b8ad141805e34"
+}

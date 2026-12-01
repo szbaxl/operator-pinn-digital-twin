@@ -2,9 +2,11 @@
 
 **Learn a solution operator. Infer hidden physics. Verify an inverse design.**
 
-A reproducible scientific machine-learning project combining **DeepONet**, **physics-informed operator training**, an **inverse PINN**, and **Bayesian parameter inference**. A nonlinear diffusion-reaction system makes every result independently checkable without proprietary device data.
+A reproducible scientific machine-learning project combining **DeepONet**, **physics-informed operator training**, an **inverse PINN**, **Bayesian parameter inference** and **conditional generative posterior estimation**. A nonlinear diffusion-reaction system makes every result independently checkable without proprietary device data.
 
 [中文](README.zh-CN.md) · [Methods](docs/methods.md) · [Reproduce](docs/reproduce.md) · [Measured benchmark](results/benchmark.md) · [Research scope](docs/research-scope.md)
+
+**Conditional generation is implemented:** a trained conditional RealNVP maps noisy measurements, known source and known noise to posterior samples of `(D,k)`. See [method and sampling commands](docs/conditional-generation.md) and [measured generative results](results/conditional-generation.md).
 
 ![Measured forward, inverse and design experiments](figures/overview.png)
 
@@ -17,6 +19,7 @@ A reproducible scientific machine-learning project combining **DeepONet**, **phy
 | Physics-informed operator | Data loss plus autodifferentiated PDE residual at off-grid points | Matched-step data-only ablation; residual and field errors |
 | Sparse parameter discovery | Inverse PINN jointly trains the field and bounded diffusivity/reaction parameters | 20 noisy point observations; known generating parameters |
 | Bayesian inverse problem | Two-dimensional quadrature + 81-anchor multi-fidelity correction | Corrected posterior checked against numerical-solver posterior |
+| Conditional generative inference | Six-layer conditional RealNVP trained on numerical simulations | Numerical posterior comparison, 128-case coverage diagnostics and physical replay |
 | Inverse source design | Autograd sensitivities and bounded L-BFGS-B | Optimized response replayed with a finer numerical solver |
 
 **The distinction matters:** DeepONet learns a family of PDE solutions; the inverse PINN solves a single observation-conditioned problem. This is a physics-regularized DeepONet inspired by PINO, not a reproduction of the original FNO-based PINO architecture. No pretrained external weights are used.
@@ -61,6 +64,14 @@ python -m opentwin.predict --checkpoint artifacts/operator.pt --parameters 0.07 
 - **Designs are checked outside the neural network:** a 129-node numerical replay measures how much of a surrogate's claimed improvement survives.
 - **No hidden datasets:** all fields and observations are synthetic; seeds, configurations, histories, model weights and numerical metrics are available.
 
+## Generate a posterior without a new PDE solve
+
+```bash
+python -m opentwin.sample_posterior --observations results/posterior.npz --source 2.1 0.15 -0.12 --sigma 0.01 --samples 10000 --output outputs/generated_posterior.npz
+```
+
+This loads the bundled learned generator. It does not sample a stored grid or perturb a point estimate. The supported geometry is the fixed 20-sensor layout; known noise is in `[0.01,0.03]`. Offline training required 6,728 simulation cases including validation/evaluation data. The generator and the numerical-anchor method are separate inference routes.
+
 ![Learning curves and sparse inverse PINN diagnostics](figures/diagnostics.png)
 
 ## Repository map
@@ -74,6 +85,9 @@ src/opentwin/
   experiment.py    Reproducible end-to-end benchmark
   figures.py       Figures built from saved numerical artifacts
   predict.py       Saved-model inference at arbitrary query resolution
+  conditional_flow.py   Invertible conditional density and bounded sampling
+  train_posterior.py    Simulation-based training and posterior diagnostics
+  sample_posterior.py   Trained conditional generator inference
 tests/             Analytic, numerical and autodiff invariants
 artifacts/         Ready-to-load learned weights
 results/           Measured metrics and interpretation
@@ -85,7 +99,7 @@ docs/              Methods, reproduction and scope
 
 This is an intermediate research prototype, not a paper-level validation. The source family is three-dimensional, the PDE is one-dimensional, and the posterior has only two unknowns. One seed does not establish statistical robustness; a residual penalty is not an error certificate; interpolating a field on a finer query grid is not proof of general discretization convergence. All uncertainty statements condition on a correct PDE and known observation noise.
 
-Useful next steps are multi-seed studies, richer source functions, unknown boundary conditions, heteroscedastic/correlated discrepancy models, adaptive sensing, and a verified multiphysics simulator adapter. Conditional diffusion and neural posterior estimators are not included merely for architectural variety.
+Useful next steps are multi-seed studies, richer source functions, unknown boundary conditions, heteroscedastic/correlated discrepancy models, adaptive sensing, and a verified multiphysics simulator adapter. The conditional posterior estimator currently supports a fixed observation layout; conditional diffusion and arbitrary-layout inference remain unimplemented.
 
 ## Primary references
 
