@@ -84,6 +84,16 @@ Use the ready-to-load generator without retraining:
 python -m opentwin.sample_posterior --observations results/posterior.npz --source 2.1 0.15 -0.12 --sigma 0.01 --samples 10000 --output outputs/generated_posterior.npz
 ```
 
+## Deterministic inverse prediction
+
+```bash
+python -m opentwin.train_inverse_operator --output outputs/inverse_operator
+python -m opentwin.solve_inverse --method operator --observations results/observations.npz --source 2.1 0.15 -0.12 --sigma 0.01 --verify --output outputs/operator_inverse.npz
+python -m opentwin.solve_inverse --method pinn --observations results/observations.npz --source 2.1 0.15 -0.12 --steps 3000 --verify --output outputs/pinn_inverse.npz
+```
+
+The operator uses the included `artifacts/inverse_operator.pt`; the PINN fits a new case without loading it. `results/observations.npz` contains measurement coordinates and values only. Neither command calls a posterior estimator. See [non-Bayesian methods](deterministic-inverse.md) for the distinction between offline synthetic labels and per-case optimization.
+
 ## Tests
 
 Tests cover the analytic linear limit, second-order spatial convergence, exact initial/boundary values, nonlinear solver observation consistency, declared source bounds, disjoint OOD diffusivity range, a manufactured autograd PDE residual, operator parameter sensitivities against finite differences, paired/shared forward consistency and posterior quadrature normalization. CI runs these invariants on CPU; it does not silently retrain the entire experiment.

@@ -46,9 +46,9 @@ def fit_operator(theta, coordinates, values, validation, steps=2000, physics_wei
     return model, history, time.perf_counter()-start
 
 
-def fit_pinn(coordinates, measurements, coefficients, steps=2500, seed=42):
+def fit_pinn(coordinates, measurements, coefficients, steps=2500, seed=42, initial=None):
     torch.manual_seed(seed)
-    model = InversePINN(coefficients)
+    model = InversePINN(coefficients, initial=(.105, 1.4) if initial is None else initial)
     obs_x = torch.tensor(coordinates, dtype=torch.float32)
     obs_y = torch.tensor(measurements, dtype=torch.float32)
     optimizer = torch.optim.Adam([{"params": model.net.parameters(), "lr": .002},

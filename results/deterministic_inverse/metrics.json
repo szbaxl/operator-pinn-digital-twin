@@ -1,0 +1,150 @@
+{
+  "configuration": {
+    "simulations": "results/conditional/simulations.npz",
+    "forward_checkpoint": "artifacts/operator.pt",
+    "observations": "results/observations.npz",
+    "warm_steps": 3000,
+    "steps": 2500,
+    "physics_weight": 0.02,
+    "seed": 20261205,
+    "output": "outputs/inverse_operator"
+  },
+  "training_seconds": {
+    "warm_start": 2.1356458000373095,
+    "data_only": 4.990048399893567,
+    "physics_informed": 13.08329449989833
+  },
+  "torch": "2.12.0+cpu",
+  "parameters": 26115,
+  "method": "Deterministic supervised inverse encoder + joint DeepONet decoder, soft PDE regularization",
+  "baseline": "Same physics-pretrained forward decoder and supervised warm start, no additional PDE loss during continuation",
+  "ood_is_outside_parameter_output_bounds": true,
+  "parameter_labels_used_in_training": true,
+  "posterior_or_sampling_used": false,
+  "training_cases": 6000,
+  "validation_cases": 600,
+  "test_cases": 128,
+  "ood_cases": 32,
+  "test": {
+    "data_only": {
+      "parameter_rmse": [
+        0.00933443009853363,
+        0.2629028856754303
+      ],
+      "parameter_mae": [
+        0.007545994594693184,
+        0.19738955795764923
+      ],
+      "mean_relative_parameter_error_pct": [
+        8.952069282531738,
+        19.27886390686035
+      ],
+      "p90_relative_parameter_error_pct": [
+        18.980796486139294,
+        38.8182970881462
+      ],
+      "pde_residual_rms": 0.09903426195832565,
+      "observation_fit_rmse": 0.021977987569831575
+    },
+    "physics_informed": {
+      "parameter_rmse": [
+        0.009331049397587776,
+        0.26288101077079773
+      ],
+      "parameter_mae": [
+        0.007547476328909397,
+        0.1974431574344635
+      ],
+      "mean_relative_parameter_error_pct": [
+        8.949960708618164,
+        19.28505516052246
+      ],
+      "p90_relative_parameter_error_pct": [
+        18.933029472827904,
+        38.8241371512413
+      ],
+      "pde_residual_rms": 0.09032531404006439,
+      "observation_fit_rmse": 0.021970259350272612
+    }
+  },
+  "ood": {
+    "data_only": {
+      "parameter_rmse": [
+        0.018881594762206078,
+        0.15439993143081665
+      ],
+      "parameter_mae": [
+        0.018320070579648018,
+        0.11768972873687744
+      ],
+      "mean_relative_parameter_error_pct": [
+        113.17119598388672,
+        9.95683765411377
+      ],
+      "p90_relative_parameter_error_pct": [
+        176.18377685546875,
+        21.50354772806168
+      ],
+      "pde_residual_rms": 0.10599954692613292,
+      "observation_fit_rmse": 0.04313294510284642
+    },
+    "physics_informed": {
+      "parameter_rmse": [
+        0.018873604014515877,
+        0.1547275185585022
+      ],
+      "parameter_mae": [
+        0.018311897292733192,
+        0.11773061752319336
+      ],
+      "mean_relative_parameter_error_pct": [
+        113.1220703125,
+        9.960503578186035
+      ],
+      "p90_relative_parameter_error_pct": [
+        176.03622317314148,
+        21.436415016651157
+      ],
+      "pde_residual_rms": 0.10317042661548854,
+      "observation_fit_rmse": 0.04344257639391296
+    }
+  },
+  "main": {
+    "data_only": {
+      "parameters": [
+        0.07777029275894165,
+        1.7190499305725098
+      ],
+      "true_parameters": [
+        0.07,
+        1.8
+      ],
+      "relative_parameter_error_pct": [
+        11.10041822705949,
+        4.4972260793050145
+      ],
+      "neural_observation_rmse": 0.01257441507556495,
+      "numerical_replay_observation_rmse": 0.008745554977485626,
+      "point_prediction_ms": 0.03886000020429492
+    },
+    "physics_informed": {
+      "parameters": [
+        0.0777033269405365,
+        1.717883586883545
+      ],
+      "true_parameters": [
+        0.07,
+        1.8
+      ],
+      "relative_parameter_error_pct": [
+        11.004752772194989,
+        4.562022950914173
+      ],
+      "neural_observation_rmse": 0.012564136295450818,
+      "numerical_replay_observation_rmse": 0.00870145771873776,
+      "point_prediction_ms": 0.03880100091919303
+    }
+  },
+  "simulations_sha256": "d6f3d07ffc388ccaa9f324ddf719b1518e46ea61115d0635ef2b8ad141805e34",
+  "forward_checkpoint_sha256": "6a6a14d1bbc80384c7792333f0db1f642e0a72a362a4db4ff674cae06dd3f86b"
+}

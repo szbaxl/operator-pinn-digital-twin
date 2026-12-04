@@ -8,6 +8,8 @@ A reproducible scientific machine-learning project combining **DeepONet**, **phy
 
 **Conditional generation is implemented:** a trained conditional RealNVP maps noisy measurements, known source and known noise to posterior samples of `(D,k)`. See [method and sampling commands](docs/conditional-generation.md) and [measured generative results](results/conditional-generation.md).
 
+**Deterministic inverse prediction is also implemented:** a trained physics-informed inverse operator predicts `(D,k)` directly, and a standalone inverse PINN solves a new measurement case through PDE-constrained optimization. Both operate without Bayesian inference. See [non-Bayesian methods and commands](docs/deterministic-inverse.md) and [measured point-inversion results](results/deterministic-inverse.md).
+
 ![Measured forward, inverse and design experiments](figures/overview.png)
 
 ## A complete experiment, with independent checks
@@ -18,6 +20,7 @@ A reproducible scientific machine-learning project combining **DeepONet**, **phy
 | Solution operator | Branch/trunk DeepONet maps a sampled source and physical parameters to a continuous field | Independent held-out parameter/source families |
 | Physics-informed operator | Data loss plus autodifferentiated PDE residual at off-grid points | Matched-step data-only ablation; residual and field errors |
 | Sparse parameter discovery | Inverse PINN jointly trains the field and bounded diffusivity/reaction parameters | 20 noisy point observations; known generating parameters |
+| Deterministic inverse prediction | Observation encoder + differentiable DeepONet decoder + PDE loss | 128 unseen cases, matched continuation and independent numerical replay |
 | Bayesian inverse problem | Two-dimensional quadrature + 81-anchor multi-fidelity correction | Corrected posterior checked against numerical-solver posterior |
 | Conditional generative inference | Six-layer conditional RealNVP trained on numerical simulations | Numerical posterior comparison, 128-case coverage diagnostics and physical replay |
 | Inverse source design | Autograd sensitivities and bounded L-BFGS-B | Optimized response replayed with a finer numerical solver |
@@ -64,6 +67,15 @@ python -m opentwin.predict --checkpoint artifacts/operator.pt --parameters 0.07 
 - **Designs are checked outside the neural network:** a 129-node numerical replay measures how much of a surrogate's claimed improvement survives.
 - **No hidden datasets:** all fields and observations are synthetic; seeds, configurations, histories, model weights and numerical metrics are available.
 
+## Predict inverse parameters without Bayesian inference
+
+```bash
+python -m opentwin.solve_inverse --method operator --observations results/observations.npz --source 2.1 0.15 -0.12 --sigma 0.01 --verify --output outputs/operator_inverse.npz
+python -m opentwin.solve_inverse --method pinn --observations results/observations.npz --source 2.1 0.15 -0.12 --steps 3000 --verify --output outputs/pinn_inverse.npz
+```
+
+The first command uses the saved deterministic inverse operator; the second fits a per-case inverse PINN without physical-parameter labels. Both output point parameters and reconstructed fields. `--verify` explicitly adds a numerical replay; omit it for neural/PINN-only inference. Synthetic parameter labels are used in the inverse operator's offline training, not in the per-case PINN solve.
+
 ## Generate a posterior without a new PDE solve
 
 ```bash
@@ -88,6 +100,9 @@ src/opentwin/
   conditional_flow.py   Invertible conditional density and bounded sampling
   train_posterior.py    Simulation-based training and posterior diagnostics
   sample_posterior.py   Trained conditional generator inference
+  deterministic_inverse.py   Deterministic inverse encoder and field decoder
+  train_inverse_operator.py  Supervised + PDE inverse-operator training
+  solve_inverse.py     Standalone inverse operator or per-case PINN
 tests/             Analytic, numerical and autodiff invariants
 artifacts/         Ready-to-load learned weights
 results/           Measured metrics and interpretation

@@ -1,0 +1,17 @@
+{
+  "method": "operator",
+  "parameters": [
+    0.0777033269405365,
+    1.717883586883545
+  ],
+  "source": [
+    2.1,
+    0.15,
+    -0.12
+  ],
+  "observation_rmse": 0.012564136295450818,
+  "elapsed_seconds_including_loading_or_fitting": 0.01789419981651008,
+  "bayesian_inference": false,
+  "pde_replay_performed": true,
+  "numerical_replay_rmse": 0.00870145771873776
+}

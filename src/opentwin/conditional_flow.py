@@ -3,12 +3,7 @@ import math
 import numpy as np
 import torch
 from torch import nn
-from .physics import BOUNDS
-
-
-def observation_layout():
-    x, t = np.meshgrid([.2, .4, .6, .8], [.15, .3, .5, .75, 1.])
-    return np.c_[x.ravel(), t.ravel()]
+from .physics import BOUNDS, observation_layout
 
 
 class AffineCoupling(nn.Module):

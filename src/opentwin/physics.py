@@ -9,6 +9,12 @@ PARAMETERS = ("diffusivity", "reaction", "source_a0", "source_a1", "source_a2")
 SENSORS = np.linspace(0, 1, 17)
 
 
+def observation_layout():
+    """Shared 20-sensor time-major geometry for inverse tasks."""
+    x, t = np.meshgrid([.2, .4, .6, .8], [.15, .3, .5, .75, 1.])
+    return np.c_[x.ravel(), t.ravel()]
+
+
 def source(x, coefficients):
     a0, a1, a2 = coefficients
     return np.sin(np.pi*x)*(a0+a1*np.cos(np.pi*x)+a2*np.cos(2*np.pi*x))

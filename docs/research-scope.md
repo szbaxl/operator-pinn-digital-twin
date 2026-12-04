@@ -6,6 +6,7 @@ The motivating research combines a physical simulator, uncertain parameter infer
 |---|---|---|
 | Predictive physical twin | Nonlinear PDE reference and a reusable operator surrogate | A calibrated physical device twin |
 | Sparse measurements + PDE | Single-instance inverse PINN, bounded physical parameters | Robust identification across experimental campaigns |
+| Non-Bayesian inverse prediction | Trained deterministic inverse encoder/field decoder with PDE residual, plus standalone per-case PINN | Certified identification, arbitrary-layout encoder generalization |
 | Operator learning | Source-function sensor branch, coordinate trunk and physics residual | Broad arbitrary-function/topology generalization |
 | Posterior approximation | Conditional generative flow plus operator-based likelihood, checked against a numerical posterior | High-dimensional and variable-geometry posterior estimation |
 | Uncertainty quantification | Explicit noise likelihood, posterior marginals, discrepancy sensitivity | Empirical coverage across repeated real experiments |

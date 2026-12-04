@@ -1,0 +1,17 @@
+{
+  "method": "pinn",
+  "parameters": [
+    0.06992201507091522,
+    1.808692455291748
+  ],
+  "source": [
+    2.1,
+    0.15,
+    -0.12
+  ],
+  "observation_rmse": 0.003652834003620513,
+  "elapsed_seconds_including_loading_or_fitting": 11.00155090005137,
+  "bayesian_inference": false,
+  "pde_replay_performed": true,
+  "numerical_replay_rmse": 0.008790887371434537
+}
